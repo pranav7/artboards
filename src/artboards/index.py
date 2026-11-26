@@ -128,6 +128,19 @@ h1{margin:0; font-size:15px; font-weight:600; letter-spacing:.01em}
 """
 
 
+# The tab and bookmark icon. A violet tile with three boards, so the bookmark is easy to tell
+# from other localhost tabs. Inline, so the server needs no extra route.
+FAVICON_SVG = (
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">'
+    '<rect width="32" height="32" rx="7" fill="#6d4aff"/>'
+    '<rect x="6" y="7" width="9" height="9" rx="1.5" fill="#ffffff"/>'
+    '<rect x="17" y="7" width="9" height="9" rx="1.5" fill="#ffffff" opacity=".6"/>'
+    '<rect x="6" y="19" width="20" height="6" rx="1.5" fill="#ffffff" opacity=".6"/>'
+    '</svg>'
+)
+FAVICON_HREF = "data:image/svg+xml," + quote(FAVICON_SVG)
+
+
 # Archive and Reopen post to the server, then reload. The page works without it.
 SCRIPT = """
 document.addEventListener('click', async (event) => {
@@ -190,6 +203,7 @@ def page(title, lead, body):
     return ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{esc(title)}</title>'
+            f'<link rel="icon" type="image/svg+xml" href="{FAVICON_HREF}">'
             '<link rel="preconnect" href="https://fonts.googleapis.com">'
             '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
             '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?'
