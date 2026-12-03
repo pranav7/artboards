@@ -35,8 +35,9 @@ def test_pages(home, running):
     status, ctype, body = get(running, "/")
     assert status == 200 and ctype == "text/html; charset=utf-8"
     assert b"Live board" in body and b"Done board" not in body and b"1 closed group" in body
+    assert b'<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,' in body
     status, _, body = get(running, "/history")
-    assert status == 200 and b"Done board" in body
+    assert status == 200 and b"Done board" in body and b'rel="icon"' in body
     assert get(running, "/", method="HEAD")[0] == 200
 
 
